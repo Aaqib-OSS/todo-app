@@ -7,6 +7,11 @@
 - `/` focuses the search box from anywhere outside a text field, and `Escape` clears the search while it has focus (#42, #43)
 - The part of a todo that matches the search is highlighted in the list (first match, case-insensitive) (#41, #45)
 
+### Fixed
+
+- The filter row wraps on narrow screens, so the search box drops below the tabs and keeps its full width
+- The search tests in `src/App.test.js` look for the highlighted markup again, and undo after a delete has a test of its own (#48)
+
 ## v0.4.0 - 2026-11-20
 
 Four more features from pull requests. Thanks @athashri-keny, @Rajkamal08, @mohdmunis161 and @Aaqibhafeezkhan.
