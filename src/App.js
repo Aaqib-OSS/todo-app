@@ -112,6 +112,7 @@ function App() {
   const [duplicateMessage, setDuplicateMessage] = useState("");
   const todoRefs = useRef({});
   const [lastDeleted, setlastdeleted] = useState(null);
+  const [undoMessage, setUndoMessage] = useState("");
 
   const timeoutId = useRef(null);
 
@@ -228,12 +229,13 @@ function App() {
   const undoDelete = () => {
     const prevoiusarray = [...todos];
 
-    const { todo, index } = lastDeleted;
-
-    prevoiusarray.splice(index, 0, todo);
+    lastDeleted.forEach(({ todo, index }) => {
+      prevoiusarray.splice(index, 0, todo);
+    });
 
     setTodos(prevoiusarray);
     setlastdeleted(null);
+    setUndoMessage("");
     clearTimeout(timeoutId.current);
   };
 
@@ -243,17 +245,20 @@ function App() {
     }
 
     const index = todos.findIndex((todo) => todo.id === id);
-
     const todo = todos[index];
 
-    setlastdeleted({ index, todo });
+    setlastdeleted([{ todo, index }]);
+
+    setUndoMessage(`Deleted "${todo.text}"`);
 
     timeoutId.current = setTimeout(() => {
       setlastdeleted(null);
+      setUndoMessage("");
     }, 5000);
 
     setTodos(todos.filter((todo) => todo.id !== id));
   };
+
   const moveTodo = (id, direction) => {
     setTodos((currentTodos) => {
       const currentIndex = currentTodos.findIndex((todo) => todo.id === id);
@@ -299,20 +304,33 @@ function App() {
   };
 
   const clearCompleted = () => {
+    const deletedTodos = todos
+      .map((todo, index) => ({ todo, index }))
+      .filter(({ todo }) => todo.completed);
+
+    if (deletedTodos.length > 0) {
+      setlastdeleted(deletedTodos);
+      clearTimeout(timeoutId.current);
+      setUndoMessage(`Cleared ${deletedTodos.length} completed task(s)`);
+      timeoutId.current = setTimeout(() => {
+      setlastdeleted(null);
+      setUndoMessage("");
+      }, 5000);
+    }
     setTodos(todos.filter((todo) => !todo.completed));
   };
 
-  const toggleAll = () => {
-    const allCompleted = filteredTodos.every((todo) => todo.completed);
-    const visibleIds = new Set(filteredTodos.map((todo) => todo.id));
-    setTodos((currentTodos) =>
-      currentTodos.map((todo) =>
-        visibleIds.has(todo.id)
-          ? { ...todo, completed: !allCompleted }
-          : todo,
-      ),
-    );
-  };
+ const toggleAll = () => {
+  const allCompleted = filteredTodos.every((todo) => todo.completed);
+  const visibleIds = new Set(filteredTodos.map((todo) => todo.id));
+  setTodos((currentTodos) =>
+    currentTodos.map((todo) =>
+      visibleIds.has(todo.id)
+        ? { ...todo, completed: !allCompleted }
+        : todo,
+    ),
+  );
+};
 
   const exportTodos = () => {
     const file = new Blob([JSON.stringify(todos, null, 2)], {
@@ -478,7 +496,7 @@ function App() {
 
       {lastDeleted && (
         <div className="undo-bar" role="status">
-          <span>Deleted "{lastDeleted.todo.text}"</span>
+          <span>{undoMessage}</span>
           <button onClick={undoDelete}>Undo</button>
         </div>
       )}
