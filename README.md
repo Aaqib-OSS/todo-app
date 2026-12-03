@@ -47,6 +47,8 @@ Node 20 is what CI uses; with nvm, `nvm use` picks it up from `.nvmrc`. `npm ins
 - `PR Security Check` runs the tests on pull requests and comments a summary back on the PR.
 - The release steps, the internal registry and the secrets a deploy needs are in
   [docs/DEPLOY.md](docs/DEPLOY.md).
+- How the build, the runner and the registries fit together is drawn in
+  [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ### Running the deploy script locally
 
