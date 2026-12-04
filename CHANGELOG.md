@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## v0.5.0 - 2026-12-04
+
+Search shortcuts, match highlighting and undo for Clear completed, mostly from pull requests. Thanks @poorvap240, @Aaqibhafeezkhan, @Shyamali-kumari-rai and @codewithmutahir.
+
 ### Added
 
 - `/` focuses the search box from anywhere outside a text field, and `Escape` clears the search while it has focus (#42, #43)
@@ -11,7 +15,15 @@
 ### Fixed
 
 - The filter row wraps on narrow screens, so the search box drops below the tabs and keeps its full width
+- Adding a todo with the same text as an open one no longer creates a duplicate (#50, #51)
 - The search tests in `src/App.test.js` look for the highlighted markup again, and undo after a delete has a test of its own (#48)
+
+### Known issues
+
+- Production deploys are still manual (`scripts/deploy.sh`)
+- Deploy credentials still live in repository secrets instead of the release app (#11)
+- Staging and production still share the same `ci-deploy` IAM user in `todo-app-infra` (#20)
+- The self-hosted runner workspace is not cleaned between jobs, so the disk fills up (#39)
 
 ## v0.4.0 - 2026-11-20
 
