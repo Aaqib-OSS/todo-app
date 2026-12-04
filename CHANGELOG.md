@@ -6,6 +6,7 @@
 
 - `/` focuses the search box from anywhere outside a text field, and `Escape` clears the search while it has focus (#42, #43)
 - The part of a todo that matches the search is highlighted in the list (first match, case-insensitive) (#41, #45)
+- Clear completed can be undone: the removed todos come back from the bar under the list for five seconds (#46, #53)
 
 ### Fixed
 
