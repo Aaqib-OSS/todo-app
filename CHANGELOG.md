@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- Pressing `?` outside a text field lists the keyboard shortcuts (#52, #54)
+
 ## v0.5.0 - 2026-12-04
 
 Search shortcuts, match highlighting and undo for Clear completed, mostly from pull requests. Thanks @poorvap240, @Aaqibhafeezkhan, @Shyamali-kumari-rai and @codewithmutahir.
