@@ -14,6 +14,7 @@ const SHORTCUTS = [
   { key: "x", description: "Toggle completion of the focused task" },
   { key: "j", description: "Move the focused task down" },
   { key: "k", description: "Move the focused task up" },
+  { key: "t", description: "Toggle light and dark mode" },
 ];
 
 function isTodoArray(value) {
@@ -160,7 +161,12 @@ function App() {
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.target.tagName === "INPUT") return;
+      if (
+        ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName) ||
+        e.target.isContentEditable
+      ) {
+        return;
+      }
 
       if (e.key === "?") {
         e.preventDefault();
@@ -181,6 +187,13 @@ function App() {
       }
 
       if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+      if (e.key === "t") {
+        e.preventDefault();
+        setTheme((currentTheme) =>
+          currentTheme === "dark" ? "light" : "dark",
+        );
+        return;
+      }
       if (e.key === "/") {
         e.preventDefault();
         searchRef.current.focus();
