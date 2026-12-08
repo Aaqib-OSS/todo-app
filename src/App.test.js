@@ -442,7 +442,7 @@ test('completes all visible todos at once', () => {
     expect(todo).toHaveClass('completed');
   });
 
-  expect(screen.getByText('0 of 2 remaining')).toBeInTheDocument();
+  expect(screen.getByText('All done!')).toBeInTheDocument();
   expect(
     screen.getByRole('button', { name: 'Mark all active' }),
   ).toBeInTheDocument();
