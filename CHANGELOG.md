@@ -5,6 +5,17 @@
 ### Added
 
 - Pressing `?` outside a text field lists the keyboard shortcuts (#52, #54)
+- Todo text is capped at 200 characters, with a counter next to the input (#55, #56)
+- A message shows when every todo is completed (#57, #58)
+- The search box has a clear button (#60, #61)
+- Clear completed shows how many todos it will remove (#62, #63)
+- Collapse repeated spaces inside todo text (#64, #65)
+- The completed count is shown next to the open count (#66, #67)
+- Focus returns to the new todo input after Clear completed (#68, #69)
+
+### Fixed
+
+- Export is disabled when there are no todos (#70, #71)
 
 ## v0.5.0 - 2026-12-04
 
