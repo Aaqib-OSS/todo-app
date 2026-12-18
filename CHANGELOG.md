@@ -16,6 +16,7 @@
 ### Fixed
 
 - Export is disabled when there are no todos (#70, #71)
+- Editing a todo selects its text when edit mode starts (#73, #74)
 
 ## v0.5.0 - 2026-12-04
 
