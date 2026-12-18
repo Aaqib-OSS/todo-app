@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## v0.6.0 - 2026-12-18
+
+Keyboard shortcuts, input limits and a round of small list polish, all from pull requests. Thanks @iderek937, @harsha1813, @lb1192176991-lab, @saifofficial0778-svg, @flaviomartil and @Phantom6Paradise7.
+
 ### Added
 
 - Pressing `?` outside a text field lists the keyboard shortcuts (#52, #54)
