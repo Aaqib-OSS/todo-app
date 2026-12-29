@@ -804,6 +804,7 @@ function App() {
             onClick={exportTodos}
             className="todo-data-btn"
             disabled={todos.length === 0}
+            title={`Export ${todos.length} todo${todos.length === 1 ? "" : "s"}`}
           >
             Export
           </button>
