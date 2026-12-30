@@ -47,6 +47,7 @@
     "@tootallnate/once": "^2.0.1",
     "resolve-url-loader": "^5.0.0",
     "webpack-dev-server": "^5.2.2",
-    "svgo": "^3.3.3"
+    "svgo": "^3.3.3",
+    "html-webpack-plugin": "npm:html-rspack-plugin@^6.1.12"
   }
 }
